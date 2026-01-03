@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Procrastination Inhibitor</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Procrastination Inhibitor</h1>
+            <p class="subtitle">Stay focused - put your phone away!</p>
+        </header>
+
+        <div class="camera-container">
+            <video id="video" autoplay playsinline></video>
+            <canvas id="canvas"></canvas>
+            
+            <div class="status-panel" id="statusPanel">
+                <div class="status-indicator" id="statusIndicator">
+                    <span class="status-text" id="statusText">Initializing...</span>
+                </div>
+                <div class="countdown-container" id="countdownContainer" style="display: none;">
+                    <div class="countdown-text" id="countdownText">Alarm in: 0.0s</div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progressFill"></div>
+                    </div>
+                </div>
+                <div class="alarm-indicator" id="alarmIndicator" style="display: none;">
+                    <span class="alarm-text">PUT PHONE AWAY!</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="controls">
+            <button id="startBtn" class="btn btn-primary">Start Detection</button>
+            <button id="stopBtn" class="btn btn-secondary" disabled>Stop</button>
+            <div class="settings">
+                <label>
+                    Confidence: <span id="confidenceValue">0.2</span>
+                    <input type="range" id="confidenceSlider" min="0.1" max="1.0" step="0.1" value="0.2">
+                </label>
+                <label>
+                    Alarm Duration: <span id="durationValue">0.5</span>s
+                    <input type="range" id="durationSlider" min="0.5" max="5.0" step="0.5" value="0.5">
+                </label>
+            </div>
+        </div>
+
+        <div class="info">
+            <p>Press "Start Detection" to begin monitoring. The app will alert you when a phone is detected.</p>
+        </div>
+    </div>
+
+    <!-- Load TensorFlow.js and COCO-SSD model -->
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.10.0/dist/tf.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/coco-ssd@2.2.2/dist/coco-ssd.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
+
